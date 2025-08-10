@@ -1,0 +1,27 @@
+<div class="p-4">
+  <h1>{{ getGreeting() }} 👋</h1>
+
+  <h2 class="text-xl font-bold">Your Goals</h2>
+  <ul class="mt-2">
+    <li *ngFor="let goal of goals">
+      {{ goal }}
+      <button class="ml-2 text-blue-500 underline" (click)="breakdownGoal(goal)">Break it down</button>
+    </li>
+  </ul>
+  
+  <div *ngIf="subtasks.length" class="mt-4">
+    <h3 class="text-lg font-semibold">AI Suggested Subtasks:</h3>
+    <ul>
+      <li *ngFor="let task of subtasks">- {{ task }}</li>
+    </ul>
+  </div>
+  
+  <div *ngIf="suggestion" class="mt-4 bg-yellow-100 p-2 rounded">
+    <strong>Agent:</strong> {{ suggestion }}
+  </div>
+  
+  <button (click)="addGoal()" class="mt-4 bg-green-500 text-white px-4 py-2 rounded">
+    Add New Goal
+  </button>
+  
+</div>
